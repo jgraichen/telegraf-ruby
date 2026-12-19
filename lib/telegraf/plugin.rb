@@ -8,13 +8,12 @@ module Telegraf
     # unexpected, but nothing we can change here as this is an import public API
     # right now.
     #
-    # rubocop:disable Lint/StructNewOverride
+    # rubocop:disable-next Lint/StructNewOverride
     Point = Struct.new(:tags, :values, keyword_init: true) do
       def initialize(tags: {}, values: {})
         super
       end
     end
-    # rubocop:enable Lint/StructNewOverride
 
     def initialize(agent:, series:, tags: {}, before_send: nil, **)
       @agent = agent
